@@ -194,6 +194,7 @@ struct ggml_cuda_mmvq_config {
 #include "mmvq-config-gcn.cuh"
 #include "mmvq-config-vega20.cuh"
 #include "mmvq-config-cdna1.cuh"
+#include "mmvq-config-cdna2.cuh"
 #include "mmvq-config-cdna.cuh"
 #include "mmvq-config-rdna1.cuh"
 #include "mmvq-config-rdna2.cuh"
@@ -211,6 +212,9 @@ static constexpr __host__ ggml_cuda_mmvq_config ggml_cuda_mmvq_get_config(
     if (GGML_CUDA_CC_IS_AMD(cc)) {
         if (GGML_CUDA_CC_IS_CDNA1(cc)) {
             return ggml_cuda_mmvq_get_config_cdna1(type, J, k_mode);
+        }
+        if (GGML_CUDA_CC_IS_CDNA2(cc)) {
+            return ggml_cuda_mmvq_get_config_cdna2(type, J, k_mode);
         }
         if (GGML_CUDA_CC_IS_CDNA(cc)) {
             return ggml_cuda_mmvq_get_config_cdna(type, J, k_mode);
@@ -277,6 +281,8 @@ static constexpr __device__ ggml_cuda_mmvq_config ggml_cuda_mmvq_get_config(
 #ifdef GGML_USE_HIP
 #if defined(CDNA1)
     return ggml_cuda_mmvq_get_config_cdna1(type, J, k_mode);
+#elif defined(CDNA2)
+    return ggml_cuda_mmvq_get_config_cdna2(type, J, k_mode);
 #elif defined(CDNA)
     return ggml_cuda_mmvq_get_config_cdna(type, J, k_mode);
 #elif defined(__gfx906__)
@@ -347,6 +353,9 @@ static constexpr __host__ ggml_cuda_mmvq_config ggml_cuda_mmvq_get_config_moe(
     if (GGML_CUDA_CC_IS_AMD(cc)) {
         if (GGML_CUDA_CC_IS_CDNA1(cc)) {
             return ggml_cuda_mmvq_get_config_moe_cdna1(type, J, k_mode);
+        }
+        if (GGML_CUDA_CC_IS_CDNA2(cc)) {
+            return ggml_cuda_mmvq_get_config_moe_cdna2(type, J, k_mode);
         }
         if (GGML_CUDA_CC_IS_CDNA(cc)) {
             return ggml_cuda_mmvq_get_config_moe_cdna(type, J, k_mode);
@@ -419,6 +428,8 @@ static constexpr __device__ ggml_cuda_mmvq_config ggml_cuda_mmvq_get_config_moe(
 #ifdef GGML_USE_HIP
 #if defined(CDNA1)
     return ggml_cuda_mmvq_get_config_moe_cdna1(type, J, k_mode);
+#elif defined(CDNA2)
+    return ggml_cuda_mmvq_get_config_moe_cdna2(type, J, k_mode);
 #elif defined(CDNA)
     return ggml_cuda_mmvq_get_config_moe_cdna(type, J, k_mode);
 #elif defined(__gfx906__)
